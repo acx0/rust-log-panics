@@ -128,7 +128,7 @@ impl Config {
             match info.location() {
                 Some(location) => {
                     error!(
-                        target: "panic", "thread '{}' panicked at '{}': {}:{}{:?}",
+                        target: "panic", "thread '{}' panicked at '{}': {}:{}{:#?}",
                         thread,
                         msg,
                         location.file(),
@@ -138,7 +138,7 @@ impl Config {
                 }
                 None => error!(
                     target: "panic",
-                    "thread '{}' panicked at '{}'{:?}",
+                    "thread '{}' panicked at '{}'{:#?}",
                     thread,
                     msg,
                     Shim(backtrace)
